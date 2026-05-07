@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: 13 14 15;
+  --steel: 43 58 74;
+  --steel-2: 26 37 48;
+  --paper: 245 242 235;
+  --paper-dim: 233 227 212;
+  --amber: 232 160 32;
+  --amber-light: 252 212 122;
+  --rust: 201 79 44;
+  --geo: 42 110 78;
+  --geo-bright: 110 207 159;
+  --geo-light: 212 237 226;
+  --rule: 208 201 188;
+  --rule-dark: 58 74 90;
+  --slate: 138 155 168;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: rgb(10 13 16);
+  color: rgb(var(--ink));
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* No rounded corners by default per design system */
+* {
+  border-radius: 0;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--amber));
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar inside phone screen */
+.phone-screen ::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Blueprint grid background */
+.bp-grid {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 32px);
+}
+
+.bp-grid-paper {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(43, 58, 74, 0.05) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(43, 58, 74, 0.05) 0 1px, transparent 1px 28px);
+}
+
+/* Tape highlight (yellow underline) */
+.tape {
+  background: linear-gradient(transparent 55%, rgb(var(--amber-light)) 55%, rgb(var(--amber-light)) 92%, transparent 92%);
+  padding: 0 0.12em;
+}
+.tape-geo {
+  background: linear-gradient(transparent 55%, rgb(var(--geo-bright) / 0.55) 55%, rgb(var(--geo-bright) / 0.55) 92%, transparent 92%);
+  padding: 0 0.12em;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
